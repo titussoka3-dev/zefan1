@@ -1,50 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZEFANIA SHOP </title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#fff;padding:4px}
+.header{background:#c72626;color:#fff;padding:6px;text-align:center;border-radius:6px}
+.header h1{font-size:18px}.header h1 span{color:#FFC107}
+.header p{font-size:11px}
+.card{background:#fff;padding:6px;border-radius:6px;margin:4px 0;border:1px solid #ddd}
+input,select{width:100%;padding:8px;margin:2px 0;border-radius:6px;border:1px solid #ccc;font-size:13px}
+button{width:100%;padding:9px;border:none;border-radius:14px;font-weight:bold;cursor:pointer;margin-top:4px;font-size:13px}
+.btn-black{background:#b92828;color:#fff}.btn-green{background:#25D366;color:#fff}.btn-blue{background:#1976D2;color:#fff}.btn-red{background:red;color:#fff}.btn-gold{background:#FFC107;color:#000}
+.pdf-btn{background:#FF0000;color:#fff}.wa-btn{background:#25D366;color:#fff}.excel-btn{background:#217346;color:#fff}
+table{width:100%;border-collapse:collapse}
+th,td{border:1px solid #811f1f;padding:5px 3px;text-align:center;font-size:12px}
+th{background:#b50d0d;color:#fff}
+td input{width:100%;padding:5px;text-align:center;font-size:12px;border:1px solid #999;border-radius:4px}
+.low{background:#FFCCCC!important;color:red;font-weight:bold}
+.sum{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px}
+.sum-box{background:#FFF3E0;padding:8px;border-radius:8px;text-align:center;border:1px solid #FF9800}
+.sum-box b{font-size:16px}
+.report-box{background:#E3F2FD;padding:6px;border-radius:8px;border:2px solid #1976D2}
+.year-table th{background:#1B5E20}
+@media print{
+  @page{size:A4;margin:8mm}
+  button,.no-print{display:none!important}
+}
+</style>
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-        <a class="navbar-brand" href="#">ElectroHub</a>
-        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarNav">
-            <ul class="navbar-nav ml-auto">
-                <li class="nav-item active">
-                    <a class="nav-link" href="#">Home</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="#">Products</a>
-                </li>
-            </ul>
-        </div>
-    </nav>
 
-    <!-- Hero Section -->
-    <section id="hero" class="text-center">
-        <h1>Welcome to ElectroHub</h1>
-        <p>Your one-stop shop for all your electronic needs.</p>
-        <a class="btn btn-primary" href="#">Shop Now</a>
-    </section>
+<div class="header">
+<h1>🔋 ZEFANIA SHOP - <span></span></h1>
+<p>Titus Soka • 0997570761 • Empty - You Add • Stoc Report + Yearly Report</p>
+</div>
 
-    <!-- Products Section -->
-    <section id="products">
-        <div class="container">
-            <div class="row">
-                <div class="col-md-4">
-                    <div class="card">
-                        <img src="product1.jpg" class="card-img-top" alt="Product 1">
-                        <div class="card-body">
-                            <h5 class="card-title">Product 1</h5>
-                            <p class="card-text">Description of Product 1</p>
-                            <a href="#" class="btn btn-primary">Buy Now</a>
-                        </div>
-                    </div>
-                </div>
-                <!-- Add more products here -->
-            </div>
-        </div>
-    </section>
+<!-- TODAY SUMMARY -->
+<div class="card">
+<div class="sum">
+<div class="sum-box">Sales Today<br><b id="totalSales">MK 0</b></div>
+<div class="sum-box">Expense<br><b id="totalExpense" style="color:red">MK 0</b></div>
+<div class="sum-box" style="background:#db5c5c;color:#fff">NET PROFIT<br><b id="netProfit" style="color:#FFC107">MK 0</b></div>
+<div class="sum-box">Gross Profit<br><b id="totalProfit" style="color:green">MK 0</b></div>
+<div class="sum-box">Stock Left<br><b id="totalStock">0 pcs</b></div>
+<div class="sum-box">Low Stock<br><b id="lowStockCount" style="color:red">0</b></div>
+</div>
+<p style="text-align:center;font-size:11px">NET = Gross - Expense • Cash = Sales - Expense: <b id="cashInHand">MK 0</b></p>
+</div>
 
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+<!-- ===== MONTHLY + YEARLY REPORT - NEW! ===== -->
+<div class="card" style="border:3px solid #1976D2">
+<h2 style="text-align:center">📊 MONTHLY + YEARLY REPORT</h2>
+<div class="report-box">
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px">
+<select id="reportMonth">
+<option value="0">January</option><option value="1">February</option><option value="2">March</option><option value="3">April</option><option value="4">May</option><option value="5">June</option><option value="6">July</option><option value="7">August</option><option value="8">September</option><option value="9">October</option><option value="10">November</option><option value="11" selected>December</option>
+</select>
+<select id="reportYear"><option>2026</option><option>2025</option><option>2027</option></select>
+<button type="button" class="btn-blue" onclick="showMonthlyReport()" style="margin:0">📊 SHOW MONTHLY REPORT</button>
+</div>
+<div id="monthlyResult" style="background:#fff;padding:6px;border-radius:6px;margin-top:4px;text-align:center;line-height:1.6">
+<p style="font-size:12px">Select Month + Year above, then click SHOW MONTHLY REPORT!<br>Monthly Report shows: Sales + Expense + Net Profit for that month only!</p>
+</div>
+</div>
+
+<div style="margin-top:6px">
+<h3 style="text-align:center">📅 YEARLY REPORT - <span id="yearTitle">2026</span> - All 12 Months!</h3>
+<table>
+<thead><tr><th>Month</th><th>Sales (MK)</th><th>Expense (MK)</th><th>Gross Profit (MK)</th><th>NET Profit (MK)</th></tr></thead>
+<tbody id="yearlyBody"></tbody>
+</table>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;margin-top:4px">
+<button type="button" class="excel-btn" onclick="exportYearlyExcel()">📊 Yearly Excel</button>
+<button type="button" class="wa-btn" onclick="sendYearlyWA()">💬 WhatsApp Yearly</button>
+<button type="button" class="pdf-btn" onclick="window.print()">📄 PDF Yearly</button>
+</div>
+<p style="text-align:center;font-size:11px">Year Total: Sales <b id="yearSales">MK 0</b> • Expense <b id="yearExpense">MK 0</b> • Net <b id="yearNet" style="color:green">MK 0</b> • Best Month: <b id="bestMonth">-</b> • Worst Month: <b id="worstMonth">-</b></p>
+</div>
+</div>
+
+<!-- ADD PRODUCT -->
+<div class="card no-print" style="border:2px solid #1B5E20">
+<h3 style="text-align:center">➕ ADD PRODUCT - YOU ADD YOURSELF - Empty!</h3>
+<input id="newName" placeholder="Product Name e.g. Itel Battery">
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:4px">
+<input id="newBuy" type="number" placeholder="Buying MK">
+<input id="newSell" type="number" placeholder="Selling MK">
+<input id="newQty" type="number" placeholder="Qty">
+<button type="button" class="btn-green" onclick="addProduct()">➕ ADD</button>
+</div>
+<button type="button" class="btn-gold" onclick="addBlank(5)">➕ ADD 5 BLANK ROWS</button>
+</div>
+
+<!-- EXPENSE -->
+<div class="card no-print" style="border:2px solid red">
+<h3 style="text-align:center">💸 EXPENSE - With Date For Monthly Report!</h3>
+<input id="expName" placeholder="Expense Name e.g. Transport">
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px">
+<input id="expAmount" type="number" placeholder="Amount MK">
+<input id="expDate" type="date">
+<button type="button" class="btn-red" onclick="addExpense()">➕ ADD EXPENSE</button>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;margin-top:4px">
+<button type="button" class="btn-gold" onclick="quickExpense('Transport',3000)">🚌 Transport 3,000</button>
+<button type="button" class="btn-gold" onclick="quickExpense('Airtime',1000)">📱 Airtime 1,000</button>
+<button type="button" class="btn-gold" onclick="quickExpense('Lunch',2000)">🍽️ Lunch 2,000</button>
+</div>
+<table>
+<tr><th>Expense Name</th><th>Amount</th><th>Date</th><th class="no-print">DEL</th></tr>
+<tbody id="expenseBody"></tbody>
+</table>
+<div id="emptyExpense" style="text-align:center;padding:6px;font-weight:bold">No expense yet</div>
+</div>
+
+<!-- STOCK - ONLY 6 COLUMNS -->
+<div class="card">
+<h3 style="text-align:center">📦 STOCK - ONLY 6 COLUMNS - Fits Screen!</h3>
+<table>
+<thead>
+<tr>
+<th>Product Name</th>
+<th>Buying<br>MK</th>
+<th>Selling<br>MK</th>
+<th>Qty</th>
+<th>Profit<br>MK</th>
+<th class="no-print">SELL / ADD</th>
+</tr>
+</thead>
+<tbody id="stockBody"></tbody>
+</table>
+<div id="emptyMsg" style="text-align:center;padding:10px;font-weight:bold">No products yet - EMPTY! Add yourself above!</div>
+
+<div class="card no-print" style="background:#E8F5E9">
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:4px">
+<button type="button" class="excel-btn" onclick="exportExcel()">📊 EXCEL</button>
+<button type="button" class="wa-btn" onclick="sendWA()">💬 WhatsApp</button>
+<button type="button" class="btn-black" onclick="saveAll()">💾 SAVE</button>
+<button type="button" class="btn-gold" onclick="addTestSales()">✏️ ADD TEST - Dec Sales + Expense For Monthly Test!</button>
+</div>
+</div>
+<button type="button" class="btn-red no-print" onclick="resetDay()">🔄 NEW DAY - Reset Sold + Expense (Keep Stock)</button>
+<button type="button" class="btn-red no-print" onclick="clearAll()">🗑️ DELETE ALL</button>
+</div>
+
+<script>
+var products=[];
+try{ products=JSON.parse(localStorage.getItem("zefania_shop")||"[]"); }catch(e){ products=[]; }
+var expenses=[];
+try{ expenses=JSON.parse(localStorage.getItem("zefania_expense")||"[]"); }catch(e){ expenses=[]; }
+var salesLog=[];
+try{ salesLog=JSON.parse(localStorage.getItem("zefania_saleslog")||"[]"); }catch(e){ salesLog=[]; }
+// Set month selector to current month
+try{ document.getElementById("reportMonth").value=new Date().getMonth(); document.getElementById("reportYear").value=new Date().getFullYear(); }catch(e){}
+function saveAll(){ try{ localStorage.setItem("zefania_shop",JSON.stringify(products)); localStorage.setItem("zefania_expense",JSON.stringify(expenses)); localStorage.setItem("zefania_saleslog",JSON.stringify(salesLog)); }catch(e){} }
+function fmt(n){ return "MK "+Number(n||0).toLocaleString(); }
+function todayStr(){ return new Date().toISOString().slice(0,10); }
+function monthName(m){ return ["January","February","March","April","May","June","July","August","September","October","November","December"][m]; }
+// ===== PRODUCT =====
+function addProduct(){
+  var name=document.getElementById("newName").value.trim();
+  var buy=Number(document.getElementById("newBuy").value)||0;
+  var sell=Number(document.getElementById("newSell").value)||0;
+  var qty=Number(document.getElementById("newQty").value)||0;
+  if(!name){ alert("Type Product Name!"); return; }
+  products.push({name:name, buy:buy, sell:sell, qty:qty, sold:0});
+  document.getElementById("newName").value=""; document.getElementById("newBuy").value=""; document.getElementById("newSell").value=""; document.getElementById("newQty").value="";
+  saveAll(); renderAll();
+  alert("✅ ADDED! "+name+" - Profit: MK "+(sell-buy).toLocaleString());
+}
+function addBlank(n){
+  for(var i=0;i<n;i++) products.push({name:"", buy:0, sell:0, qty:0, sold:0});
+  saveAll(); renderAll();
+}
+function sellOne(i){
+  if(products[i].qty<=0){ alert("Out of Stock! "+products[i].name); return; }
+  products[i].qty--; products[i].sold++;
+  // Log sale with date for Monthly Report!
+  salesLog.push({product:products[i].name, qty:1, sell:products[i].sell, buy:products[i].buy, profit:products[i].sell-products[i].buy, date:todayStr()});
+  saveAll(); renderAll();
+}
+function sellMany(i){
+  var n=prompt("How many "+products[i].name+" sold?", "1");
+  n=Number(n);
+  if(!n || n<=0) return;
+  if(n>products[i].qty){ alert("Only "+products[i].qty+" left!"); return; }
+  products[i].qty-=n; products[i].sold+=n;
+  salesLog.push({product:products[i].name, qty:n, sell:products[i].sell*n, buy:products[i].buy*n, profit:(products[i].sell-products[i].buy)*n, date:todayStr()});
+  saveAll(); renderAll();
+  alert("✅ SOLD "+n+" x "+products[i].name+" = MK "+(n*products[i].sell).toLocaleString());
+}
+function addOne(i){ products[i].qty++; saveAll(); renderAll(); }
+function deleteProduct(i){ if(confirm("Delete "+(products[i].name||"this")+"?")){ products.splice(i,1); saveAll(); renderAll(); } }
+function clearAll(){ if(confirm("Delete ALL products + sales log + expenses?")){ products=[]; expenses=[]; salesLog=[]; saveAll(); renderAll(); } }
+function resetDay(){
+  if(confirm("New Day? Reset Sold Today? Stock + Sales Log + Expense stays for Monthly Report!")){
+    products.forEach(function(p){ p.sold=0; });
+    saveAll(); renderAll();
+    alert("✅ NEW DAY! Sold Today reset! Monthly Report still keeps old sales!");
+  }
+}
+function updateField(i, field, val){
+  if(field==="name") products[i].name=val;
+  else products[i][field]=Number(val)||0;
+  saveAll();
+  if(field!=="name") renderAll(); else calcOnly();
+}
+// ===== EXPENSE =====
+function addExpense(){
+  var name=document.getElementById("expName").value.trim();
+  var amount=Number(document.getElementById("expAmount").value)||0;
+  var date=document.getElementById("expDate").value||todayStr();
+  if(!name){ alert("Type Expense Name!"); return; }
+  if(!amount){ alert("Type Amount!"); return; }
+  expenses.push({name:name, amount:amount, date:date});
+  document.getElementById("expName").value=""; document.getElementById("expAmount").value=""; document.getElementById("expDate").value="";
+  saveAll(); renderAll();
+  alert("✅ EXPENSE ADDED! "+name+" - MK "+amount.toLocaleString()+" - Date: "+date);
+}
+function quickExpense(name, amount){
+  expenses.push({name:name, amount:amount, date:todayStr()});
+  saveAll(); renderAll();
+  alert("✅ "+name+" - MK "+amount.toLocaleString()+" - Today: "+todayStr());
+}
+function deleteExpense(i){ if(confirm("Delete "+expenses[i].name+"?")){ expenses.splice(i,1); saveAll(); renderAll(); } }
+function addTestSales(){
+  // Add test data for Dec 2026 to test Monthly/Yearly
+  salesLog.push({product:"Test Itel Battery", qty:5, sell:35000, buy:25000, profit:10000, date:"2026-12-10"});
+  salesLog.push({product:"Test Charger", qty:3, sell:13500, buy:9000, profit:4500, date:"2026-12-15"});
+  salesLog.push({product:"Test Airtime", qty:10, sell:10000, buy:9500, profit:500, date:"2026-11-05"});
+  expenses.push({name:"Test Transport Dec", amount:3000, date:"2026-12-12"});
+  expenses.push({name:"Test Rent Nov", amount:15000, date:"2026-11-01"});
+  saveAll(); renderAll();
+  alert("✅ TEST ADDED!\nDec 2026: Sales MK 48,500, Profit MK 14,500, Expense MK 3,000\nNov 2026: Sales MK 10,000, Profit MK 500, Expense MK 15,000\nNow select December 2026 and click SHOW MONTHLY REPORT!");
+}
+// ===== MONTHLY + YEARLY =====
+function getMonthlyData(year, month){
+  // month 0-11
+  var sales=salesLog.filter(function(s){
+    var d=new Date(s.date);
+    return d.getFullYear()===Number(year) && d.getMonth()===Number(month);
+  });
+  var exps=expenses.filter(function(e){
+    var d=new Date(e.date);
+    return d.getFullYear()===Number(year) && d.getMonth()===Number(month);
+  });
+  var totalSales=sales.reduce(function(a,s){ return a+Number(s.sell||0); },0);
+  var totalGross=sales.reduce(function(a,s){ return a+Number(s.profit||0); },0);
+  var totalExp=exps.reduce(function(a,e){ return a+Number(e.amount||0); },0);
+  var net=totalGross-totalExp;
+  return {sales:sales, exps:exps, totalSales:totalSales, totalGross:totalGross, totalExp:totalExp, net:net, count:sales.length, expCount:exps.length};
+}
+function showMonthlyReport(){
+  var m=Number(document.getElementById("reportMonth").value);
+  var y=Number(document.getElementById("reportYear").value);
+  var d=getMonthlyData(y,m);
+  var html="<h3>📊 "+monthName(m)+" "+y+" REPORT</h3>"+
+  "<p style='font-size:13px'>Sales (Cash In): <b>"+fmt(d.totalSales)+"</b> • "+d.count+" sales<br>"+
+  "Gross Profit: <b style='color:green'>"+fmt(d.totalGross)+"</b><br>"+
+  "Expense: <b style='color:red'>"+fmt(d.totalExp)+"</b> • "+d.expCount+" expenses<br>"+
+  "<b style='font-size:16px'>NET PROFIT: <span style='color:"+(d.net<0?"red":"green")+"'>"+fmt(d.net)+"</span></b><br>"+
+  "<small>Sales Log: "+d.sales.map(function(s){ return s.product+" x"+s.qty+" = MK "+s.sell.toLocaleString(); }).join(", ")+"</small><br>"+
+  "<small>Expenses: "+d.exps.map(function(e){ return e.name+" MK "+e.amount.toLocaleString(); }).join(", ")+"</small></p>";
+  document.getElementById("monthlyResult").innerHTML=html;
+  alert("📊 "+monthName(m)+" "+y+"\nSales: "+fmt(d.totalSales)+"\nGross: "+fmt(d.totalGross)+"\nExpense: "+fmt(d.totalExp)+"\nNET: "+fmt(d.net));
+}
+function renderYearly(){
+  var y=Number(document.getElementById("reportYear").value);
+  document.getElementById("yearTitle").innerText=y;
+  var body=document.getElementById("yearlyBody");
+  var yearSales=0, yearExp=0, yearGross=0, yearNet=0;
+  var best={net:-999999999, month:"-"}, worst={net:999999999, month:"-"};
+  var rows="";
+  for(var m=0;m<12;m++){
+    var d=getMonthlyData(y,m);
+    yearSales+=d.totalSales; yearExp+=d.totalExp; yearGross+=d.totalGross; yearNet+=d.net;
+    if(d.net>best.net){ best={net:d.net, month:monthName(m)}; }
+    if(d.net<worst.net){ worst={net:d.net, month:monthName(m)}; }
+    rows+="<tr><td style='text-align:left'><b>"+monthName(m)+"</b></td><td>"+fmt(d.totalSales)+"</td><td style='color:red'>"+fmt(d.totalExp)+"</td><td style='color:green'>"+fmt(d.totalGross)+"</td><td style='font-weight:bold;color:"+(d.net<0?"red":"green")+"'>"+fmt(d.net)+"</td></tr>";
+  }
+  body.innerHTML=rows+"<tr style='background:#FFF3E0;font-weight:bold'><td>TOTAL "+y+"</td><td>"+fmt(yearSales)+"</td><td style='color:red'>"+fmt(yearExp)+"</td><td style='color:green'>"+fmt(yearGross)+"</td><td style='color:"+(yearNet<0?"red":"green")+"'>"+fmt(yearNet)+"</td></tr>";
+  document.getElementById("yearSales").innerText=fmt(yearSales);
+  document.getElementById("yearExpense").innerText=fmt(yearExp);
+  document.getElementById("yearNet").innerText=fmt(yearNet);
+  document.getElementById("bestMonth").innerText=best.month+" ("+fmt(best.net)+")";
+  document.getElementById("worstMonth").innerText=worst.month+" ("+fmt(worst.net)+")";
+}
+function calcOnly(){
+  var totalStock=products.reduce(function(a,p){ return a+Number(p.qty||0); },0);
+  var totalSales=products.reduce(function(a,p){ return a+Number(p.sold||0)*Number(p.sell||0); },0);
+  var gross=products.reduce(function(a,p){ return a+Number(p.sold||0)*(Number(p.sell||0)-Number(p.buy||0)); },0);
+  // For Today summary, use Today's sales log + Today's expenses for accuracy, else use products sold today
+  var today=todayStr();
+  var todaySalesLog=salesLog.filter(function(s){ return s.date===today; });
+  var todayExp=expenses.filter(function(e){ return e.date===today; });
+  // If no log yet (old data), fallback to products sold
+  var totalSalesToday=todaySalesLog.length? todaySalesLog.reduce(function(a,s){ return a+Number(s.sell||0); },0) : totalSales;
+  var grossToday=todaySalesLog.length? todaySalesLog.reduce(function(a,s){ return a+Number(s.profit||0); },0) : gross;
+  var expToday=todayExp.reduce(function(a,e){ return a+Number(e.amount||0); },0);
+  var netToday=grossToday-expToday;
+  var cash=totalSalesToday-expToday;
+  var low=products.filter(function(p){ return Number(p.qty||0)<=5; }).length;
+  document.getElementById("totalSales").innerText=fmt(totalSalesToday);
+  document.getElementById("totalExpense").innerText=fmt(expToday);
+  document.getElementById("netProfit").innerText=fmt(netToday);
+  document.getElementById("netProfit").style.color=netToday<0? "red":"#FFC107";
+  document.getElementById("totalProfit").innerText=fmt(grossToday);
+  document.getElementById("totalStock").innerText=totalStock+" pcs";
+  document.getElementById("lowStockCount").innerText=low;
+  document.getElementById("cashInHand").innerText=fmt(cash);
+  return {gross:grossToday, expTotal:expToday, net:netToday, totalSales:totalSalesToday, cash:cash};
+}
+function renderAll(){
+  var body=document.getElementById("stockBody");
+  var empty=document.getElementById("emptyMsg");
+  if(products.length===0){ body.innerHTML=""; empty.style.display="block"; }
+  else{
+    empty.style.display="none";
+    body.innerHTML=products.map(function(p,i){
+      var profit=p.sell-p.buy;
+      var isLow=Number(p.qty||0)<=5;
+      return "<tr class='"+(isLow?"low":"")+"'>"+
+      "<td style='text-align:left'><input type='text' value='"+(p.name||"").replace(/'/g,"")+"' oninput='updateField("+i+",\"name\",this.value)' placeholder='Product Name' style='text-align:left'><br><small>"+(p.qty===0?"❌ OUT":isLow?"⚠️ LOW":"✅ OK")+" • Sold Today: "+(p.sold||0)+"</small></td>"+
+      "<td><input type='number' value='"+p.buy+"' oninput='updateField("+i+",\"buy\",this.value)'></td>"+
+      "<td><input type='number' value='"+p.sell+"' oninput='updateField("+i+",\"sell\",this.value)'></td>"+
+      "<td><input type='number' value='"+p.qty+"' oninput='updateField("+i+",\"qty\",this.value)'></td>"+
+      "<td><b style='color:"+(profit<0?"red":"green")+"'>"+profit.toLocaleString()+"</b></td>"+
+      "<td class='no-print'><button style='background:#25D366;color:#fff;border:none;padding:6px;border-radius:8px;width:auto;cursor:pointer' onclick='sellOne("+i+")'>SELL 1</button> <button style='background:#1976D2;color:#fff;border:none;padding:6px;border-radius:8px;width:auto;cursor:pointer' onclick='sellMany("+i+")'>SELL MANY</button> <button style='background:#000;color:#fff;border:none;padding:6px;border-radius:8px;width:auto;cursor:pointer' onclick='addOne("+i+")'>+ ADD 1</button><br><button style='background:red;color:#fff;border:none;padding:5px;border-radius:8px;width:auto;margin-top:3px;cursor:pointer' onclick='deleteProduct("+i+")'>DEL</button></td>"+
+      "</tr>";
+    }).join("");
+  }
+  var eBody=document.getElementById("expenseBody");
+  var eEmpty=document.getElementById("emptyExpense");
+  if(expenses.length===0){ eBody.innerHTML=""; eEmpty.style.display="block"; }
+  else{
+    eEmpty.style.display="none";
+    eBody.innerHTML=expenses.map(function(e,i){
+      return "<tr><td style='text-align:left'>"+e.name+"</td><td style='color:red;font-weight:bold'>"+fmt(e.amount)+"</td><td>"+(e.date||"-")+"</td><td class='no-print'><button style='background:red;color:#fff;border:none;padding:4px 8px;border-radius:6px;width:auto;cursor:pointer' onclick='deleteExpense("+i+")'>DEL</button></td></tr>";
+    }).join("");
+  }
+  calcOnly();
+  renderYearly();
+}
+function exportExcel(){
+  var s=calcOnly();
+  var html="<html><head><meta charset='utf-8'></head><body><h1>ZEFANIA SHOP - Titus Soka - Monthly + Yearly</h1><p>Today Sales: "+s.totalSales+" | Expense: "+s.expTotal+" | Net: "+s.net+"</p><h2>Yearly Report</h2><table border='1'><tr><th>Month</th><th>Sales</th><th>Expense</th><th>Gross</th><th>Net</th></tr>";
+  var y=Number(document.getElementById("reportYear").value);
+  for(var m=0;m<12;m++){ var d=getMonthlyData(y,m); html+="<tr><td>"+monthName(m)+"</td><td>"+d.totalSales+"</td><td>"+d.totalExp+"</td><td>"+d.totalGross+"</td><td>"+d.net+"</td></tr>"; }
+  html+="</table><h2>Stock</h2><table border='1'><tr><th>Product</th><th>Buying</th><th>Selling</th><th>Qty</th><th>Profit</th><th>Sold Today</th></tr>";
+  products.forEach(function(p){ html+="<tr><td>"+p.name+"</td><td>"+p.buy+"</td><td>"+p.sell+"</td><td>"+p.qty+"</td><td>"+(p.sell-p.buy)+"</td><td>"+(p.sold||0)+"</td></tr>"; });
+  html+="</table><h2>Expense</h2><table border='1'><tr><th>Expense</th><th>Amount</th><th>Date</th></tr>";
+  expenses.forEach(function(e){ html+="<tr><td>"+e.name+"</td><td>"+e.amount+"</td><td>"+e.date+"</td></tr>"; });
+  html+="</table></body></html>";
+  var blob=new Blob([html], {type:"application/vnd.ms-excel"});
+  var link=document.createElement("a"); link.href=URL.createObjectURL(blob); link.download="ZEFANIA_Shop_Monthly_Yearly.xls"; document.body.appendChild(link); link.click(); document.body.removeChild(link);
+  alert("✅ EXCEL DOWNLOADED - Monthly + Yearly!");
+}
+function exportYearlyExcel(){
+  var y=Number(document.getElementById("reportYear").value);
+  var html="<html><head><meta charset='utf-8'></head><body><h1>ZEFANIA SHOP - YEARLY REPORT "+y+" - Titus Soka</h1><table border='1'><tr><th>Month</th><th>Sales</th><th>Expense</th><th>Gross</th><th>Net</th></tr>";
+  for(var m=0;m<12;m++){ var d=getMonthlyData(y,m); html+="<tr><td>"+monthName(m)+"</td><td>"+d.totalSales+"</td><td>"+d.totalExp+"</td><td>"+d.totalGross+"</td><td>"+d.net+"</td></tr>"; }
+  html+="</table></body></html>";
+  var blob=new Blob([html], {type:"application/vnd.ms-excel"});
+  var link=document.createElement("a"); link.href=URL.createObjectURL(blob); link.download="ZEFANIA_Yearly_"+y+".xls"; document.body.appendChild(link); link.click(); document.body.removeChild(link);
+  alert("✅ YEARLY EXCEL DOWNLOADED!");
+}
+function getText(){
+  var s=calcOnly();
+  var text="🔋 ZEFANIA SHOP - Titus Soka - 0997570761\n\nTODAY:\nSales: MK "+s.totalSales.toLocaleString()+"\nExpense: MK "+s.expTotal.toLocaleString()+"\nNET: MK "+s.net.toLocaleString()+"\n\nSTOCK:\n";
+  products.forEach(function(p,i){ text+=(i+1)+". "+p.name+" - Buy "+p.buy+" - Sell "+p.sell+" - Qty "+p.qty+"\n"; });
+  text+="\nEXPENSE:\n";
+  expenses.forEach(function(e,i){ text+=(i+1)+". "+e.name+" - MK "+e.amount+" - "+e.date+"\n"; });
+  return text;
+}
+function sendWA(){ window.open("https://wa.me/265997570761?text="+encodeURIComponent(getText()),"_blank"); }
+function sendYearlyWA(){
+  var y=Number(document.getElementById("reportYear").value);
+  var text="📊 ZEFANIA SHOP - YEARLY REPORT "+y+" - Titus Soka\n\n";
+  for(var m=0;m<12;m++){ var d=getMonthlyData(y,m); text+=monthName(m)+": Sales MK "+d.totalSales.toLocaleString()+" | Expense MK "+d.totalExp.toLocaleString()+" | NET MK "+d.net.toLocaleString()+"\n"; }
+  window.open("https://wa.me/265997570761?text="+encodeURIComponent(text),"_blank");
+}
+document.getElementById("reportYear").addEventListener("change", renderYearly);
+document.getElementById("reportMonth").addEventListener("change", showMonthlyReport);
+renderAll();
+</script>
 </body>
 </html>
