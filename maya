@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TITUS BUSINESS - Titus Soka | Zomba - 100 Qty Each</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#f2f2f2;padding-bottom:80px}
+.header{background:#000;color:#fff;padding:15px;text-align:center;position:sticky;top:0;z-index:10}
+.header span{color:#25D366}.header p{font-size:12px;opacity:.7}
+.tabs{display:flex;overflow-x:auto;gap:6px;padding:10px;background:#fff}
+.tabs button{padding:10px 14px;border:none;border-radius:20px;background:#eee;font-weight:bold;white-space:nowrap;cursor:pointer}
+.tabs button.active{background:#000;color:#fff}
+.cats{display:flex;gap:6px;overflow-x:auto;padding:0 10px 10px;white-space:nowrap}
+.cats button{padding:8px 14px;border-radius:20px;border:none;background:#fff;font-weight:bold;cursor:pointer}
+.cats button.active{background:#000;color:#fff}
+.page{display:none;padding:10px}.page.active{display:block}
+.card{background:#fff;padding:15px;border-radius:15px;margin-bottom:10px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:#fff;padding:15px;border-radius:15px;text-align:center}
+.stat h2{margin-top:5px;font-size:19px}
+input,select{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #ccc;font-size:15px}
+button{width:100%;padding:13px;border:none;border-radius:25px;font-weight:bold;cursor:pointer;margin-top:8px}
+.btn-black{background:#000;color:#fff}.btn-green{background:#25D366;color:#fff}.btn-orange{background:#FF9800;color:#fff}.btn-red{background:red;color:#fff}.btn-purple{background:#7B1FA2;color:#fff}.btn-blue{background:#1976D2;color:#fff}.btn-gold{background:#FFC107;color:#000}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.shop-card{background:#fff;border-radius:15px;overflow:hidden;text-align:center;padding-bottom:10px}
+.shop-card img{width:100%;height:130px;object-fit:cover}
+.item-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #eee;gap:8px}
+.qty-box{display:flex;gap:6px;align-items:center}
+.qty-btn{width:32px;height:32px;border-radius:50%;background:#000;color:#fff;font-size:18px;padding:0}
+.nav{position:fixed;bottom:0;left:0;width:100%;background:#fff;display:flex;justify-content:space-around;padding:10px 0;box-shadow:0 -2px 10px rgba(0,0,0,.15)}
+.nav div{text-align:center;font-size:11px;color:#666;cursor:pointer}.nav span{font-size:20px;display:block}
+.del-btn{background:red;color:#fff;border:none;padding:6px 12px;border-radius:10px;width:auto;font-size:13px}
+</style>
+</head>
+<body>
+
+<div class="header"><h2>TITUS <span>BUSINESS APP</span></h2><p>Owner: Titus Soka • Zomba • 0997570761 • Each Stock = 100</p></div>
+
+<div class="tabs">
+<button class="active" onclick="showTab('dash',this)">📊 Dashboard</button>
+<button onclick="showTab('sell',this)">⬆️ Sell</button>
+<button onclick="showTab('buy',this)">⬇️ Buy</button>
+<button onclick="showTab('stock',this)">📦 Stock (100 Each)</button>
+<button onclick="showTab('monthly',this)">📅 Monthly</button>
+<button onclick="showTab('expenses',this)">💸 Expenses</button>
+<button onclick="showTab('debt',this)">💳 Debt</button>
+<button onclick="showTab('history',this)">🗑️ History</button>
+</div>
+
+<div id="dash" class="page active">
+<div class="stats">
+<div class="stat"><p>📱 iPhones</p><h2 id="dashIphone">0</h2></div>
+<div class="stat"><p>💻 Laptops</p><h2 id="dashLaptop">0</h2></div>
+<div class="stat"><p>🔊 Home Theaters</p><h2 id="dashTheater">0</h2></div>
+<div class="stat"><p>📦 Total Stock</p><h2 id="dashStock">0</h2></div>
+<div class="stat"><p>Total Sales</p><h2 id="dashSales" style="color:blue">MK 0</h2></div>
+<div class="stat"><p>NET Profit</p><h2 id="dashNet" style="color:green">MK 0</h2></div>
+</div>
+<div class="card"><h3>👋 Hello Titus Soka!</h3><p id="dashMsg" style="margin-top:8px;font-weight:bold;line-height:1.7"></p><button class="btn-blue" onclick="resetTo100()">🔄 Reset ALL Stock to 100 Each</button><p style="font-size:12px;color:#666;margin-top:6px">If stock goes down after selling, click this to set back to 100.</p></div>
+</div>
+
+<div id="sell" class="page">
+<div class="cats" id="sellCats"><button class="active" onclick="filterSell('All',this)">All</button><button onclick="filterSell('iPhones',this)">📱 iPhones</button><button onclick="filterSell('Laptops',this)">💻 Laptops</button><button onclick="filterSell('Home Theaters',this)">🔊 Home Theaters</button><button onclick="filterSell('Phones',this)">📱 Phones</button><button onclick="filterSell('Accessories',this)">🎧 Accessories</button></div>
+<input id="searchInput" onkeyup="renderSell()" placeholder="🔍 Search...">
+<div class="grid" id="sellGrid"></div>
+<div class="card"><h3>🛒 Cart (<span id="cartCount">0</span>)</h3><div id="cartList">Empty</div>
+<label>Discount %</label><input id="discount" type="number" value="0" onkeyup="calcCart()">
+<label>Customer Paid</label><input id="paid" type="number" onkeyup="calcCart()" placeholder="e.g. 1000000">
+<div id="calcResult" style="background:#E8F5E9;padding:10px;border-radius:10px;margin-top:8px;font-weight:bold">Total: MK 0</div>
+<input id="custName" placeholder="Customer Name"><input id="custLoc" placeholder="Location in Zomba">
+<label><input type="checkbox" id="isDebt" style="width:auto"> Pay later? (Debt)</label>
+<button class="btn-green" onclick="doSell()">⬆️ CONFIRM SELL</button>
+<button class="btn-black" onclick="makeInvoice()">🧾 Invoice</button></div>
+<div class="card"><h3>📋 Sell History</h3><div id="sellList"></div></div>
+</div>
+
+<div id="buy" class="page">
+<div class="card" style="border:3px solid #1976D2"><h3>⬇️ BUY - Add Stock</h3><select id="buyCat"><option>iPhones</option><option>Laptops</option><option>Home Theaters</option><option>Phones</option><option>Accessories</option></select><input id="buyName" placeholder="Product Name"><input id="buyPrice" type="number" placeholder="Buying Price"><input id="buyQty" type="number" value="100" placeholder="Quantity - default 100"><input id="buySell" type="number" placeholder="Will Sell At"><button class="btn-blue" onclick="doBuy()">⬇️ CONFIRM BUY</button></div>
+<div class="card"><h3>📋 Buy History</h3><div id="buyList"></div><button class="btn-red" onclick="clearBuys()">Delete ALL Buys</button></div>
+</div>
+
+<div id="stock" class="page">
+<div class="cats" id="stockCats"><button class="active" onclick="filterStock('All',this)">All</button><button onclick="filterStock('iPhones',this)">📱 iPhones</button><button onclick="filterStock('Laptops',this)">💻 Laptops</button><button onclick="filterStock('Home Theaters',this)">🔊 Home Theaters</button><button onclick="filterStock('Phones',this)">📱 Phones</button><button onclick="filterStock('Accessories',this)">🎧 Accessories</button></div>
+<div class="card"><h3>📦 My Stock - Each = 100</h3><div id="stockList"></div><button class="btn-blue" onclick="resetTo100()">🔄 Reset ALL to 100</button></div>
+<div class="card"><h3>➕ Add Stock Manually</h3><select id="sCat"><option>iPhones</option><option>Laptops</option><option>Home Theaters</option><option>Phones</option><option>Accessories</option></select><input id="sName" placeholder="Name"><input id="sBuy" type="number" placeholder="Buy Price"><input id="sSell" type="number" placeholder="Sell Price"><input id="sQty" type="number" value="100" placeholder="Qty - 100"><button class="btn-black" onclick="addStockManual()">Add Stock (100)</button></div>
+</div>
+
+<div id="monthly" class="page">
+<div class="card"><h3>📅 Monthly Report</h3><select id="monthSelect" onchange="renderMonthly()"><option value="0">January</option><option value="1">February</option><option value="2">March</option><option value="3">April</option><option value="4">May</option><option value="5">June</option><option value="6">July</option><option value="7">August</option><option value="8">September</option><option value="9">October</option><option value="10">November</option><option value="11">December</option></select><select id="yearSelect" onchange="renderMonthly()"><option>2026</option><option>2025</option></select>
+<div class="stats" style="margin-top:10px"><div class="stat"><p>Month Sales</p><h2 id="mSales" style="color:blue">MK 0</h2></div><div class="stat"><p>Month Profit</p><h2 id="mProfit" style="color:green">MK 0</h2></div><div class="stat"><p>Month NET</p><h2 id="mNet" style="color:#7B1FA2">MK 0</h2></div><div class="stat"><p>Orders</p><h2 id="mOrders">0</h2></div></div><div id="monthlyList"></div></div>
+</div>
+
+<div id="expenses" class="page">
+<div class="card"><h3>💸 Add Expense</h3><select id="expCat"><option>Rent</option><option>Transport</option><option>Airtime / Data</option><option>Food</option><option>Packaging</option><option>Other</option></select><input id="expName" placeholder="What?"><input id="expAmount" type="number" placeholder="Amount"><button class="btn-purple" onclick="addExpense()">Add Expense</button></div>
+<div class="card"><h3>📋 Expenses</h3><div id="expensesList"></div><button class="btn-red" onclick="clearExpenses()">Delete ALL Expenses</button></div>
+</div>
+
+<div id="debt" class="page">
+<div class="card"><h3>💳 Add Debt</h3><input id="debtName" placeholder="Customer Name"><input id="debtPhone" placeholder="Phone"><input id="debtItem" placeholder="What? e.g. iPhone 14"><input id="debtTotal" type="number" placeholder="Total"><input id="debtPaid" type="number" placeholder="Paid Now"><button class="btn-gold" onclick="addDebt()">Add Debt</button></div>
+<div class="card"><h3>📋 Debts</h3><div id="debtSummary"></div><div id="debtList"></div><button class="btn-red" onclick="clearDebts()">Delete ALL Debts</button></div>
+</div>
+
+<div id="history" class="page">
+<div class="card"><h3>🗑️ Sales History</h3><div id="historyList"></div><button class="btn-red" onclick="clearAllSales()">Delete ALL Sales</button><button class="btn-red" onclick="clearAllData()">Delete EVERYTHING</button></div>
+</div>
+
+<div id="printArea"></div>
+<div class="nav"><div class="active" onclick="showTab('dash',this)">📊<br>Dash</div><div onclick="showTab('sell',this)">⬆️<br>Sell</div><div onclick="showTab('stock',this)">📦<br>Stock</div><div onclick="showTab('monthly',this)">📅<br>Monthly</div><div onclick="showTab('debt',this)">💳<br>Debt</div></div>
+
+<script>
+let todayStr=new Date().toLocaleDateString(); let today=new Date();
+document.getElementById("monthSelect").value=today.getMonth(); document.getElementById("yearSelect").value=today.getFullYear();
+
+// ===== EACH STOCK = 100 QUANTITY =====
+let defaultProducts=[
+ {name:"itel battery", cat:"battery", buy:3900, sell:7000, qty:26, img:"https://images.unsplash.com/photo-1695048133142-1a20484d3429?w=500"},
+ {name:"iPhone 14", cat:"iPhones", buy:1050000, sell:1250000, qty:100, img:"https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=500"},
+ {name:"iPhone 13", cat:"iPhones", buy:800000, sell:950000, qty:100, img:"https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=500"},
+ {name:"iPhone 12", cat:"iPhones", buy:600000, sell:750000, qty:100, img:"https://images.unsplash.com/photo-1591337676887-a217a6970a8a?w=500"},
+ {name:"iPhone 11", cat:"iPhones", buy:420000, sell:520000, qty:100, img:"https://images.unsplash.com/photo-1591337676887-a217a6970a8a?w=500"},
+ {name:"HP ProBook 450 G9", cat:"Laptops", buy:1000000, sell:1250000, qty:100, img:"https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500"},
+ {name:"HP EliteBook 840", cat:"Laptops", buy:1350000, sell:1650000, qty:100, img:"https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500"},
+ {name:"Lenovo ThinkPad T14", cat:"Laptops", buy:1400000, sell:1750000, qty:100, img:"https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=500"},
+ {name:"Dell Latitude 5420", cat:"Laptops", buy:1100000, sell:1400000, qty:100, img:"https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=500"},
+ {name:"MacBook Air M1", cat:"Laptops", buy:1800000, sell:2200000, qty:100, img:"https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=500"},
+ {name:"LG Home Theater 1000W", cat:"Home Theaters", buy:650000, sell:850000, qty:100, img:"https://images.unsplash.com/photo-1545454675-3531b543be5d?w=500"},
+ {name:"Samsung Home Theater 5.1", cat:"Home Theaters", buy:550000, sell:720000, qty:100, img:"https://images.unsplash.com/photo-1545454675-3531b543be5d?w=500"},
+ {name:"Hisense Home Theater 800W", cat:"Home Theaters", buy:420000, sell:580000, qty:100, img:"https://images.unsplash.com/photo-1545454675-3531b543be5d?w=500"},
+ {name:"Sony Home Theater", cat:"Home Theaters", buy:780000, sell:980000, qty:100, img:"https://images.unsplash.com/photo-1545454675-3531b543be5d?w=500"},
+ {name:"Samsung A15", cat:"Phones", buy:300000, sell:380000, qty:100, img:"https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=500"},
+ {name:"Tecno Spark 10", cat:"Phones", buy:230000, sell:290000, qty:100, img:"https://images.unsplash.com/photo-1601784551446-20c9e07cdbdb?w=500"},
+ {name:"AirPods Pro", cat:"Accessories", buy:70000, sell:95000, qty:100, img:"https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?w=500"},
+ {name:"Power Bank 20000mAh", cat:"Accessories", buy:45000, sell:65000, qty:100, img:"https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=500"},
+];
+// Force 100 for all - because you asked each stock 100
+let products = defaultProducts;
+localStorage.setItem("titus_products", JSON.stringify(products));
+
+function resetTo100(){
+  if(confirm("Reset ALL stock to 100 each?")){
+    products.forEach(p=> p.qty=100);
+    localStorage.setItem("titus_products", JSON.stringify(products));
+    renderAll(); alert("Done! ✅ All stock is now 100 each!");
+  }
+}
+
+let cart=[];
+let orders=JSON.parse(localStorage.getItem("titus_orders")||"[]");
+let buys=JSON.parse(localStorage.getItem("titus_buys")||"[]");
+let expenses=JSON.parse(localStorage.getItem("titus_expenses")||"[]");
+let debts=JSON.parse(localStorage.getItem("titus_debts")||"[]");
+let sellFilter="All"; let stockFilter="All";
+function saveProducts(){localStorage.setItem("titus_products",JSON.stringify(products));}
+function saveOrders(){localStorage.setItem("titus_orders",JSON.stringify(orders));}
+function saveBuys(){localStorage.setItem("titus_buys",JSON.stringify(buys));}
+function saveExpenses(){localStorage.setItem("titus_expenses",JSON.stringify(expenses));}
+function saveDebts(){localStorage.setItem("titus_debts",JSON.stringify(debts));}
+function showTab(id,btn){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));document.getElementById(id).classList.add("active");if(btn){document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));btn.classList.add("active");}renderAll();}
+function filterSell(cat,btn){sellFilter=cat;document.querySelectorAll("#sellCats button").forEach(b=>b.classList.remove("active"));btn.classList.add("active");renderSell();}
+function filterStock(cat,btn){stockFilter=cat;document.querySelectorAll("#stockCats button").forEach(b=>b.classList.remove("active"));btn.classList.add("active");renderStock();}
+function doBuy(){let cat=document.getElementById("buyCat").value;let name=document.getElementById("buyName").value;let buy=Number(document.getElementById("buyPrice").value);let qty=Number(document.getElementById("buyQty").value)||100;let sell=Number(document.getElementById("buySell").value);if(!name||!buy||!sell){alert("Fill all!");return;}let total=buy*qty;let now=new Date();let existing=products.find(p=>p.name.toLowerCase()===name.toLowerCase());if(existing){existing.qty+=qty;existing.buy=buy;existing.sell=sell;existing.cat=cat;}else{products.push({name,cat,buy,sell,qty,img:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500"});}buys.push({name,cat,buy,qty,sell,total,date:todayStr,month:now.getMonth(),year:now.getFullYear()});saveProducts();saveBuys();renderAll();alert(`BUY DONE! ✅\n${cat}: ${name} x${qty} added`);}
+function addStockManual(){let cat=document.getElementById("sCat").value;let name=document.getElementById("sName").value;let buy=Number(document.getElementById("sBuy").value);let sell=Number(document.getElementById("sSell").value);let qty=Number(document.getElementById("sQty").value)||100;if(!name||!buy||!sell){alert("Fill all!");return;}products.push({name,cat,buy,sell,qty,img:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500"});saveProducts();renderAll();alert(name+" added - 100 qty!");}
+function renderSell(){let q=(document.getElementById("searchInput").value||"").toLowerCase();document.getElementById("sellGrid").innerHTML=products.map((p,i)=>{if(sellFilter!=="All"&&p.cat!==sellFilter)return "";if(!p.name.toLowerCase().includes(q))return "";return `<div class="shop-card"><img src="${p.img}"><p style="font-size:11px;color:#1976D2">${p.cat}</p><h3>${p.name}</h3><p>Stock: ${p.qty} / 100</p><p>Profit: ${(p.sell-p.buy).toLocaleString()}</p><b style="color:green">Sell: MK ${p.sell.toLocaleString()}</b><br><button onclick="addToCart(${i})">Add to Sell 🛒</button></div>`;}).join("");}
+function addToCart(idx){if(products[idx].qty<=0){alert("Out of stock!");return;}let f=cart.find(c=>c.idx===idx);if(f)f.qty++;else cart.push({idx,qty:1});updateCart();}
+function changeQty(i,d){cart[i].qty+=d;if(cart[i].qty<=0)cart.splice(i,1);updateCart();}
+function updateCart(){document.getElementById("cartCount").innerText=cart.reduce((a,c)=>a+c.qty,0);let list=document.getElementById("cartList");if(cart.length===0)list.innerHTML="Empty";else list.innerHTML=cart.map((c,i)=>{let p=products[c.idx];return `<div class="item-row"><span>${p.name}</span><div class="qty-box"><button class="qty-btn" onclick="changeQty(${i},-1)">-</button><b>${c.qty}</b><button class="qty-btn" onclick="changeQty(${i},1)">+</button></div><b>MK ${(p.sell*c.qty).toLocaleString()}</b></div>`;}).join("");calcCart();}
+function getSubtotal(){return cart.reduce((a,c)=>a+products[c.idx].sell*c.qty,0);}
+function getProfit(){return cart.reduce((a,c)=>a+(products[c.idx].sell-products[c.idx].buy)*c.qty,0);}
+function calcCart(){let sub=getSubtotal();let disc=Number(document.getElementById("discount").value)||0;let paid=Number(document.getElementById("paid").value)||0;let discAmt=sub*(disc/100);let total=sub-discAmt;let change=paid-total;let html=`Subtotal: MK ${sub.toLocaleString()}<br>Discount: - MK ${discAmt.toLocaleString()}<br><span style="color:green">FINAL: MK ${total.toLocaleString()}</span>`;if(paid>0)html+=`<br>Change: MK ${change.toLocaleString()}`;document.getElementById("calcResult").innerHTML=html;return total;}
+function doSell(){if(cart.length===0){alert("Cart empty!");return;}let name=document.getElementById("custName").value||"Customer";let loc=document.getElementById("custLoc").value||"Zomba";let total=calcCart();let paid=Number(document.getElementById("paid").value)||0;let isDebt=document.getElementById("isDebt").checked;let profit=getProfit();let now=new Date();cart.forEach(c=>{products[c.idx].qty-=c.qty;});let order={name,loc,items:cart.map(c=>`${products[c.idx].name} x${c.qty}`),total,profit,date:todayStr,month:now.getMonth(),year:now.getFullYear(),paid,isDebt};orders.push(order);saveOrders();saveProducts();if(isDebt){let remaining=total-paid;if(remaining>0){debts.push({name,phone:"",item:order.items.join(", "),total,paid,remaining,date:todayStr,status:"Unpaid"});saveDebts();}}cart=[];updateCart();document.getElementById("custName").value="";document.getElementById("paid").value="";document.getElementById("isDebt").checked=false;alert(`SELL DONE! ✅\nProfit: MK ${profit.toLocaleString()}\nStock left reduces from 100`);renderAll();}
+function makeInvoice(){if(cart.length===0){alert("Cart empty!");return;}let total=calcCart();let rows=cart.map(c=>`<tr><td>${products[c.idx].name} (${products[c.idx].cat})</td><td>${c.qty}</td><td>MK ${(products[c.idx].sell*c.qty).toLocaleString()}</td></tr>`).join("");document.getElementById("printArea").innerHTML=`<div style="background:#fff;padding:20px"><h2>TITUS ELECTRONICS</h2><p>Owner: Titus Soka • 0997570761 • Zomba<br>Invoice: TS-${Math.floor(Math.random()*1000)} • ${todayStr}</p><table border="1" cellpadding="10" style="border-collapse:collapse;width:100%"><tr><th>Item</th><th>Qty</th><th>Price</th></tr>${rows}</table><h3>Total: MK ${total.toLocaleString()}</h3><button onclick="window.print()">Print</button></div>`;window.scrollTo(0,0);}
+function renderStock(){let filtered=products.filter(p=>stockFilter==="All"||p.cat===stockFilter);document.getElementById("stockList").innerHTML=filtered.map((p,i)=>{let realIdx=products.indexOf(p);return `<div class="item-row"><span><b>${p.name}</b><br><small>${p.cat} | Buy ${p.buy.toLocaleString()} | Sell ${p.sell.toLocaleString()} | Profit ${(p.sell-p.buy).toLocaleString()}</small><br><b>Qty: ${p.qty} / 100</b></span><button class="del-btn" onclick="deleteStock(${realIdx})">Delete</button></div>`;}).join("");}
+function deleteStock(i){if(confirm("Delete "+products[i].name+"?")){products.splice(i,1);saveProducts();renderAll();}}
+function deleteSale(i){if(confirm("Delete sale?")){orders.splice(i,1);saveOrders();renderAll();}}
+function clearAllSales(){if(confirm("Delete ALL sales?")){orders=[];saveOrders();renderAll();}}
+function clearAllData(){if(confirm("Delete EVERYTHING?")){orders=[];buys=[];expenses=[];debts=[];localStorage.removeItem("titus_orders");localStorage.removeItem("titus_buys");localStorage.removeItem("titus_expenses");localStorage.removeItem("titus_debts");renderAll();}}
+function deleteBuy(i){if(confirm("Delete buy?")){buys.splice(i,1);saveBuys();renderAll();}}
+function clearBuys(){if(confirm("Delete ALL buys?")){buys=[];saveBuys();renderAll();}}
+function addExpense(){let cat=document.getElementById("expCat").value;let name=document.getElementById("expName").value||cat;let amount=Number(document.getElementById("expAmount").value);if(!amount){alert("Enter amount!");return;}let now=new Date();expenses.push({cat,name,amount,date:todayStr,month:now.getMonth(),year:now.getFullYear()});saveExpenses();renderAll();alert("Expense added!");}
+function deleteExpense(i){if(confirm("Delete expense?")){expenses.splice(i,1);saveExpenses();renderAll();}}
+function clearExpenses(){if(confirm("Delete ALL expenses?")){expenses=[];saveExpenses();renderAll();}}
+function addDebt(){let name=document.getElementById("debtName").value||"Customer";let phone=document.getElementById("debtPhone").value||"";let item=document.getElementById("debtItem").value||"";let total=Number(document.getElementById("debtTotal").value)||0;let paid=Number(document.getElementById("debtPaid").value)||0;if(!total){alert("Enter total!");return;}let remaining=total-paid;debts.push({name,phone,item,total,paid,remaining,date:todayStr,status:remaining<=0?"Paid":"Unpaid"});saveDebts();renderAll();alert(name+" owes MK "+remaining.toLocaleString());}
+function deleteDebt(i){if(confirm("Delete debt?")){debts.splice(i,1);saveDebts();renderAll();}}
+function clearDebts(){if(confirm("Delete ALL debts?")){debts=[];saveDebts();renderAll();}}
+function markPaid(i){debts[i].paid=debts[i].total;debts[i].remaining=0;debts[i].status="Paid";saveDebts();renderAll();}
+function addPayment(i){let amt=Number(prompt("How much paid?"));if(!amt)return;debts[i].paid+=amt;debts[i].remaining=debts[i].total-debts[i].paid;if(debts[i].remaining<=0){debts[i].remaining=0;debts[i].status="Paid";}saveDebts();renderAll();}
+function renderDashboard(){let iphoneQty=products.filter(p=>p.cat==="iPhones").reduce((a,p)=>a+p.qty,0);let laptopQty=products.filter(p=>p.cat==="Laptops").reduce((a,p)=>a+p.qty,0);let theaterQty=products.filter(p=>p.cat==="Home Theaters").reduce((a,p)=>a+p.qty,0);let totalQty=products.reduce((a,p)=>a+p.qty,0);let sales=orders.reduce((a,o)=>a+o.total,0);let profit=orders.reduce((a,o)=>a+o.profit,0);let expTotal=expenses.reduce((a,e)=>a+e.amount,0);let net=profit-expTotal;document.getElementById("dashIphone").innerText=iphoneQty;document.getElementById("dashLaptop").innerText=laptopQty;document.getElementById("dashTheater").innerText=theaterQty;document.getElementById("dashStock").innerText=totalQty;document.getElementById("dashSales").innerText="MK "+sales.toLocaleString();document.getElementById("dashNet").innerText="MK "+net.toLocaleString();document.getElementById("dashMsg").innerHTML=`iPhones: ${iphoneQty} (5 types x 100)<br>Laptops: ${laptopQty} (5 types x 100)<br>Home Theaters: ${theaterQty} (4 types x 100)<br>Total Stock: ${totalQty}<br>Sales: MK ${sales.toLocaleString()}<br>NET: MK ${net.toLocaleString()}`;}
+function renderMonthly(){let m=Number(document.getElementById("monthSelect").value);let y=Number(document.getElementById("yearSelect").value);let mOrders=orders.filter(o=>o.month===undefined?true:(o.month===m&&o.year===y));let sales=mOrders.reduce((a,o)=>a+o.total,0);let profit=mOrders.reduce((a,o)=>a+o.profit,0);let expTotal=expenses.filter(e=>e.month===undefined?true:(e.month===m&&e.year===y)).reduce((a,e)=>a+e.amount,0);let net=profit-expTotal;document.getElementById("mSales").innerText="MK "+sales.toLocaleString();document.getElementById("mProfit").innerText="MK "+profit.toLocaleString();document.getElementById("mNet").innerText="MK "+net.toLocaleString();document.getElementById("mOrders").innerText=mOrders.length;document.getElementById("monthlyList").innerHTML=mOrders.map(o=>`<div class="item-row"><span>${o.items.join(", ")} - ${o.name}</span><b>MK ${o.total.toLocaleString()}</b></div>`).join("")||"<p>No sales</p>";}
+function renderBuys(){document.getElementById("buyList").innerHTML=buys.length===0?"<p>No buys</p>":buys.map((b,i)=>`<div class="item-row"><span>⬇️ ${b.cat||""} - ${b.name} x${b.qty}<br>${b.date}</span><span><b>MK ${b.total.toLocaleString()}</b><br><button class="del-btn" onclick="deleteBuy(${i})">Delete</button></span></div>`).join("");}
+function renderSellList(){document.getElementById("sellList").innerHTML=orders.length===0?"<p>No sells</p>":orders.map((o,i)=>`<div class="item-row"><span>⬆️ ${o.items.join(", ")} - ${o.name}</span><span><b>MK ${o.total.toLocaleString()}</b><br><button class="del-btn" onclick="deleteSale(${i})">Delete</button></span></div>`).join("");}
+function renderExpenses(){document.getElementById("expensesList").innerHTML=expenses.length===0?"<p>No expenses</p>":expenses.map((e,i)=>`<div class="item-row"><span>${e.cat} - ${e.name}</span><span><b style="color:red">MK ${e.amount.toLocaleString()}</b> <button class="del-btn" onclick="deleteExpense(${i})">Delete</button></span></div>`).join("");}
+function renderDebts(){let totalOwed=debts.filter(d=>d.status==="Unpaid").reduce((a,d)=>a+d.remaining,0);document.getElementById("debtSummary").innerHTML=`Total Owed: MK ${totalOwed.toLocaleString()}`;document.getElementById("debtList").innerHTML=debts.length===0?"<p>No debts</p>":debts.map((d,i)=>`<div class="card" style="padding:10px"><b>${d.name}</b> - ${d.item}<br>Remaining: MK ${d.remaining.toLocaleString()} [${d.status}]<br>${d.status==="Unpaid"?`<button class="btn-green" onclick="addPayment(${i})" style="width:48%;display:inline-block">+ Payment</button> <button class="btn-black" onclick="markPaid(${i})" style="width:48%;display:inline-block">Paid ✅</button>`:""}<button class="del-btn" onclick="deleteDebt(${i})" style="width:100%;margin-top:6px">Delete Debt</button></div>`).join("");}
+function renderHistory(){document.getElementById("historyList").innerHTML=orders.length===0?"<p>No sales</p>":orders.map((o,i)=>`<div class="item-row"><span>${o.items.join(", ")} - ${o.name}</span><span><b>MK ${o.total.toLocaleString()}</b> <button class="del-btn" onclick="deleteSale(${i})">Delete</button></span></div>`).join("");}
+function renderAll(){renderSell();renderStock();renderBuys();renderSellList();renderExpenses();renderDebts();renderMonthly();renderHistory();renderDashboard();}
+renderAll();
+</script>
+</body>
+</html>
+const CACHE_NAME = "zefania-app-v1";
+const FILES = [
+  "/",
+  "/index.html",
+  "/marksheet.html",
+  "/reportcard.html",
+  "/manifest.json",
+  "/icon-192.png",
+  "/icon-512.png"
+];
+
+self.addEventListener("install", (e) => {
+  e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(FILES)));
+  self.skipWaiting();
+});
+
+self.addEventListener("activate", (e) => {
+  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.map((k) => { if (k !== CACHE_NAME) return caches.delete(k); }))));
+  self.clients.claim();
+});
+
+self.addEventListener("fetch", (e) => {
+  e.respondWith(
+    caches.match(e.request).then((res) => res || fetch(e.request).catch(() => caches.match("/marksheet.html")))
+  );
+});
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js');
+}
+</script>
